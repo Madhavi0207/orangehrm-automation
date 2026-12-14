@@ -1,6 +1,6 @@
 import { Page, Locator, expect } from "@playwright/test";
 
-export class AdminPage {
+export class UserManagement {
   readonly page: Page;
 
   //Navigating to admin page

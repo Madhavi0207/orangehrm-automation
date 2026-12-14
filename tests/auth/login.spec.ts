@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { LoginPage } from "../src/pages/LoginPage";
+import { LoginPage } from "../../src/pages/auth/LoginPage";
 
 test.describe("Login", () => {
   test("should login with valid credentials", async ({ page }) => {

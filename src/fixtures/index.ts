@@ -1,13 +1,13 @@
 import { test as base } from "@playwright/test";
 import { LoginPage } from "../pages/auth/LoginPage";
 import { DashboardPage } from "../pages/dashboard/DashboardPage";
-import { UserManagementPage } from "../pages/admin/UserManagementPage";
+import { UserManagement } from "../pages/admin/UserManagement";
 import { credentials } from "../data/credentials";
 
 type Fixtures = {
   loginPage: LoginPage;
   dashboardPage: DashboardPage;
-  adminPage: AdminPage;
+  adminPage: UserManagement;
   loggedInPage: DashboardPage; // dashboard after auto-login
 };
 
@@ -19,7 +19,7 @@ export const test = base.extend<Fixtures>({
     await use(new DashboardPage(page));
   },
   adminPage: async ({ page }, use) => {
-    await use(new AdminPage(page));
+    await use(new UserManagement(page));
   },
   loggedInPage: async ({ page }, use) => {
     const login = new LoginPage(page);

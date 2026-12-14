@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
-import { LoginPage } from "../src/pages/LoginPage";
-import { AdminPage } from "../src/pages/AdminPage";
+import { LoginPage } from "../../src/pages/auth/LoginPage";
+import { UserManagement } from "../../src/pages/admin/UserManagement";
 
 test.describe("Admin - User Management", () => {
   test.beforeEach(async ({ page }) => {
@@ -10,7 +10,7 @@ test.describe("Admin - User Management", () => {
 
     await login.login("Admin", "admin123");
 
-    const admin = new AdminPage(page);
+    const admin = new UserManagement(page);
 
     await admin.goToAdminPage();
 
@@ -20,7 +20,7 @@ test.describe("Admin - User Management", () => {
   // ADD USER
 
   test("should add a new system user", async ({ page }) => {
-    const admin = new AdminPage(page);
+    const admin = new UserManagement(page);
 
     await admin.addUser({
       username: "hello1234",
@@ -35,7 +35,7 @@ test.describe("Admin - User Management", () => {
   // SEARCH EXISTING USER
 
   test("should search by their username", async ({ page }) => {
-    const admin = new AdminPage(page);
+    const admin = new UserManagement(page);
 
     await admin.searchUserByUserName("Admin");
 
@@ -45,7 +45,7 @@ test.describe("Admin - User Management", () => {
   });
 
   test("should search user by their role", async ({ page }) => {
-    const admin = new AdminPage(page);
+    const admin = new UserManagement(page);
 
     await admin.searchUserByUserRole();
 
@@ -55,7 +55,7 @@ test.describe("Admin - User Management", () => {
   });
 
   test("should search by employee name", async ({ page }) => {
-    const admin = new AdminPage(page);
+    const admin = new UserManagement(page);
 
     await admin.searchUserByEmployeeName("Charles Carter");
 
@@ -67,7 +67,7 @@ test.describe("Admin - User Management", () => {
   // SEARCH NON-EXISTING USER
 
   test("should show no records for a non-existent user", async ({ page }) => {
-    const admin = new AdminPage(page);
+    const admin = new UserManagement(page);
 
     await admin.searchUserByUserName("NonExistentUser_zzz_999");
 
@@ -77,7 +77,7 @@ test.describe("Admin - User Management", () => {
   // DELETE USER
 
   test("should delete a user", async ({ page }) => {
-    const admin = new AdminPage(page);
+    const admin = new UserManagement(page);
 
     await admin.deleteUserByCheckbox();
     // await admin.deleteUserByIcon();
@@ -86,7 +86,7 @@ test.describe("Admin - User Management", () => {
   });
 
   test("edit the user", async ({ page }) => {
-    const admin = new AdminPage(page);
+    const admin = new UserManagement(page);
 
     await admin.editUser();
   });
