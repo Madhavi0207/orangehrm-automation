@@ -1,8 +1,8 @@
 import { test as base } from "@playwright/test";
-import { LoginPage } from "../pages/LoginPage";
-import { DashboardPage } from "../pages/DashboardPage";
-import { AdminPage } from "../pages/AdminPage";
-import { credentials } from "../data/testData";
+import { LoginPage } from "../pages/auth/LoginPage";
+import { DashboardPage } from "../pages/dashboard/DashboardPage";
+import { UserManagementPage } from "../pages/admin/UserManagementPage";
+import { credentials } from "../data/credentials";
 
 type Fixtures = {
   loginPage: LoginPage;
