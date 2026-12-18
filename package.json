@@ -2,6 +2,21 @@
   "name": "orangehrm-automation",
   "version": "1.0.0",
   "description": "Playwright + TypeScript automation suite for OrangeHRM OpenSource Demo",
+  "homepage": "https://github.com/Madhavi0207/orangehrm-automation#readme",
+  "bugs": {
+    "url": "https://github.com/Madhavi0207/orangehrm-automation/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Madhavi0207/orangehrm-automation.git"
+  },
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "index.js",
+  "directories": {
+    "test": "tests"
+  },
   "scripts": {
     "test": "playwright test",
     "test:headed": "playwright test --headed",

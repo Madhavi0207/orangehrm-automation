@@ -7,7 +7,7 @@ export default defineConfig({
   testDir: "./tests",
   timeout: 45_000,
   expect: { timeout: 10_000 },
-  fullyParallel: false, // OrangeHRM demo shares a single dataset; keep serial to avoid data races
+  fullyParallel: false,
   workers: process.env.CI ? 2 : 3,
   retries: process.env.CI ? 1 : 0,
   reporter: [
